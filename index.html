@@ -1,0 +1,2459 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Publicité immobilière professionnelle et services de conciergerie premium au Maroc. Shooting photo, vidéo, gestion Airbnb, diffusion multi-plateformes." />
+  <meta name="keywords" content="publicité immobilière Maroc, conciergerie Maroc, gestion Airbnb Maroc, annonce immobilière, shooting immobilier, Casablanca, Marrakech" />
+  <title>Dar Prestige — Publicité Immobilière & Conciergerie au Maroc</title>
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Dar Prestige — Publicité Immobilière & Conciergerie au Maroc" />
+  <meta property="og:description" content="Shooting pro, diffusion multi-plateformes, gestion Airbnb et conciergerie premium au Maroc." />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="fr_MA" />
+  <!-- TODO: Remplacer par l'URL réelle du site et l'image OG -->
+  <!-- <meta property=\"og:url\" content=\"https://www.darprestige.ma\" /> -->
+  <!-- <meta property=\"og:image\" content=\"https://www.darprestige.ma/og-image.jpg\" /> -->
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Dar Prestige — Publicité Immobilière & Conciergerie au Maroc" />
+
+  <!-- Google Fonts: Cormorant Garamond + DM Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ============================================================
+       CSS VARIABLES & RESET
+    ============================================================ */
+    :root {
+      --gold:        #C9A84C;
+      --gold-light:  #E8C87A;
+      --gold-dark:   #9E7A2A;
+      --terra:       #B5533C;
+      --navy:        #0E1C2F;
+      --navy-mid:    #162840;
+      --navy-light:  #1E3A56;
+      --cream:       #F7F2EA;
+      --cream-dark:  #EDE5D8;
+      --white:       #FFFFFF;
+      --text-main:   #1A1A2E;
+      --text-muted:  #6B7280;
+      --text-light:  #A0A8B4;
+
+      --font-display: 'Cormorant Garamond', Georgia, serif;
+      --font-body:    'DM Sans', sans-serif;
+
+      --radius-sm:  6px;
+      --radius-md:  14px;
+      --radius-lg:  28px;
+      --shadow-sm:  0 2px 12px rgba(14,28,47,.08);
+      --shadow-md:  0 8px 32px rgba(14,28,47,.14);
+      --shadow-lg:  0 20px 60px rgba(14,28,47,.18);
+
+      --transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; font-size: 16px; }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--cream);
+      color: var(--text-main);
+      overflow-x: hidden;
+      line-height: 1.7;
+    }
+
+    img { max-width: 100%; display: block; }
+    a { text-decoration: none; color: inherit; }
+    button { cursor: pointer; border: none; font-family: var(--font-body); }
+
+    /* Respect des préférences d’animation réduite */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal, .reveal-left, .reveal-right {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+    }
+
+    /* Scroll reveal base */
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+      will-change: transform, opacity;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .reveal-left {
+      opacity: 0;
+      transform: translateX(-40px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+      will-change: transform, opacity;
+    }
+    .reveal-left.visible {
+      opacity: 1;
+      transform: translateX(0);
+    }
+    .reveal-right {
+      opacity: 0;
+      transform: translateX(40px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+      will-change: transform, opacity;
+    }
+    .reveal-right.visible {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    /* Stagger delays */
+    .delay-1 { transition-delay: 0.1s; }
+    .delay-2 { transition-delay: 0.2s; }
+    .delay-3 { transition-delay: 0.3s; }
+    .delay-4 { transition-delay: 0.4s; }
+    .delay-5 { transition-delay: 0.5s; }
+
+
+    /* ============================================================
+       NAVIGATION
+    ============================================================ */
+    #navbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      padding: 1.2rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: var(--transition);
+    }
+    #navbar.scrolled {
+      background: rgba(14,28,47,.97);
+      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(12px);
+      padding: 0.85rem 2rem;
+      box-shadow: 0 4px 30px rgba(0,0,0,0.25);
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+    .nav-logo-icon {
+      width: 40px; height: 40px;
+      background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .nav-logo-icon svg { width: 20px; height: 20px; fill: var(--navy); }
+    .nav-logo-text {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: var(--white);
+      letter-spacing: 0.02em;
+    }
+    .nav-logo-text span { color: var(--gold); }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      list-style: none;
+    }
+    .nav-links a {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: rgba(255,255,255,0.75);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      position: relative;
+      transition: var(--transition);
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -3px; left: 0;
+      width: 0; height: 1px;
+      background: var(--gold);
+      transition: width 0.3s ease;
+    }
+    .nav-links a:hover { color: var(--white); }
+    .nav-links a:hover::after { width: 100%; }
+
+    .nav-cta {
+      background: var(--gold);
+      color: var(--navy) !important;
+      padding: 0.55rem 1.4rem;
+      border-radius: 50px;
+      font-weight: 700 !important;
+      transition: var(--transition) !important;
+      text-transform: uppercase;
+    }
+    .nav-cta::after { display: none !important; }
+    .nav-cta:hover {
+      background: var(--gold-light) !important;
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(201,168,76,.4);
+    }
+
+    /* Hamburger */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      background: none;
+      padding: 4px;
+    }
+    .hamburger span {
+      display: block;
+      width: 26px; height: 2px;
+      background: var(--white);
+      border-radius: 2px;
+      transition: var(--transition);
+    }
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* Mobile nav */
+    .nav-mobile {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: var(--navy);
+      z-index: 999;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2.5rem;
+    }
+    .nav-mobile.open { display: flex; }
+    .nav-mobile a {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      color: var(--white);
+      font-weight: 300;
+      transition: color 0.25s;
+    }
+    .nav-mobile a:hover { color: var(--gold); }
+    .nav-mobile-close {
+      position: absolute;
+      top: 1.5rem; right: 1.5rem;
+      background: none;
+      font-size: 2rem;
+      color: var(--white);
+    }
+
+    /* ============================================================
+       HERO
+    ============================================================ */
+    #hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      background: var(--navy);
+    }
+
+    /* Geometric background pattern */
+    .hero-pattern {
+      position: absolute;
+      inset: 0;
+      opacity: 0.06;
+      background-image:
+        repeating-linear-gradient(45deg, var(--gold) 0, var(--gold) 1px, transparent 0, transparent 50%),
+        repeating-linear-gradient(-45deg, var(--gold) 0, var(--gold) 1px, transparent 0, transparent 50%);
+      background-size: 40px 40px;
+    }
+
+    /* Radial glow */
+    .hero-glow {
+      position: absolute;
+      top: -20%; right: -10%;
+      width: 700px; height: 700px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(201,168,76,.18) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-glow-2 {
+      position: absolute;
+      bottom: -20%; left: -10%;
+      width: 500px; height: 500px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(181,83,60,.14) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    /* Decorative arabesque border */
+    .hero-border-top {
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, transparent, var(--gold), var(--terra), var(--gold), transparent);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 8rem 2rem 5rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 4rem;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(201,168,76,.15);
+      border: 1px solid rgba(201,168,76,.3);
+      border-radius: 50px;
+      padding: 0.35rem 1rem;
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--gold-light);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+    }
+    .hero-badge::before {
+      content: '●';
+      color: var(--gold);
+      font-size: 0.5rem;
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.3; }
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.8rem, 5vw, 4.5rem);
+      font-weight: 300;
+      color: var(--white);
+      line-height: 1.1;
+      letter-spacing: -0.01em;
+      margin-bottom: 1.5rem;
+    }
+    .hero-title strong {
+      font-weight: 700;
+      color: var(--gold);
+      display: block;
+    }
+    .hero-title em {
+      font-style: italic;
+      color: var(--cream-dark);
+    }
+
+    .hero-subtitle {
+      font-size: 1.05rem;
+      color: rgba(255,255,255,.65);
+      max-width: 480px;
+      margin-bottom: 2.5rem;
+      line-height: 1.8;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      background: var(--gold);
+      color: var(--navy);
+      padding: 0.85rem 2rem;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      letter-spacing: 0.02em;
+      transition: var(--transition);
+    }
+    .btn-primary:hover {
+      background: var(--gold-light);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 35px rgba(201,168,76,.45);
+    }
+
+    .btn-whatsapp {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      background: #25D366;
+      color: var(--white);
+      padding: 0.85rem 2rem;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      transition: var(--transition);
+    }
+    .btn-whatsapp:hover {
+      background: #1ebe5a;
+      transform: translateY(-2px);
+      box-shadow: 0 12px 35px rgba(37,211,102,.4);
+    }
+
+    /* Hero visual card */
+    .hero-visual {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .hero-card {
+      background: rgba(255,255,255,.05);
+      border: 1px solid rgba(201,168,76,.2);
+      border-radius: var(--radius-md);
+      padding: 1.5rem;
+      -webkit-backdrop-filter: blur(8px);
+      backdrop-filter: blur(8px);
+      transition: var(--transition);
+    }
+    .hero-card:hover {
+      border-color: rgba(201,168,76,.5);
+      background: rgba(255,255,255,.08);
+    }
+
+    .hero-card-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .hero-stat {
+      background: rgba(255,255,255,.04);
+      border: 1px solid rgba(255,255,255,.08);
+      border-radius: var(--radius-sm);
+      padding: 1.2rem 1rem;
+      text-align: center;
+    }
+    .hero-stat-num {
+      font-family: var(--font-display);
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: var(--gold);
+      line-height: 1;
+    }
+    .hero-stat-label {
+      font-size: 0.78rem;
+      color: rgba(255,255,255,.5);
+      margin-top: 0.3rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .hero-service-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+    .hero-service-list li {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 0.92rem;
+      color: rgba(255,255,255,.8);
+    }
+    .hero-service-list li::before {
+      content: '';
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--gold);
+      flex-shrink: 0;
+    }
+
+    .hero-trust {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      padding: 1rem 1.5rem;
+      background: rgba(201,168,76,.08);
+      border-radius: var(--radius-sm);
+      border-left: 3px solid var(--gold);
+    }
+    .hero-trust-icon { font-size: 1.8rem; }
+    .hero-trust-text {
+      font-size: 0.85rem;
+      color: rgba(255,255,255,.7);
+      line-height: 1.5;
+    }
+    .hero-trust-text strong { color: var(--gold-light); display: block; }
+
+    /* Scroll indicator */
+    .hero-scroll {
+      position: absolute;
+      bottom: 2.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      color: rgba(255,255,255,.35);
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      animation: heroScrollAppear 1s ease 1.5s both;
+    }
+    .scroll-line {
+      width: 1px; height: 40px;
+      background: linear-gradient(to bottom, var(--gold), transparent);
+      animation: scrollPulse 2s ease infinite;
+    }
+    @keyframes scrollPulse {
+      0%, 100% { opacity: 1; transform: scaleY(1); }
+      50% { opacity: 0.4; transform: scaleY(0.6); }
+    }
+    @keyframes heroScrollAppear {
+      from { opacity: 0; transform: translateX(-50%) translateY(20px); }
+      to { opacity: 1; transform: translateX(-50%) translateY(0); }
+    }
+    @keyframes heroFadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+
+    /* ============================================================
+       SECTION UTILITIES
+    ============================================================ */
+    section { padding: 6rem 0; }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    .section-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--gold-dark);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 0.75rem;
+    }
+    .section-tag::before, .section-tag::after {
+      content: '';
+      display: block;
+      width: 24px; height: 1px;
+      background: var(--gold);
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 300;
+      color: var(--navy);
+      line-height: 1.2;
+      margin-bottom: 1rem;
+    }
+    .section-title strong { font-weight: 700; color: var(--gold-dark); }
+    .section-title em { font-style: italic; }
+
+    .section-subtitle {
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      max-width: 580px;
+      line-height: 1.8;
+    }
+
+    .section-header { margin-bottom: 3.5rem; }
+    .section-header.center {
+      text-align: center;
+    }
+    .section-header.center .section-subtitle {
+      margin: 0 auto;
+    }
+    .section-header.center .section-tag {
+      justify-content: center;
+    }
+
+    /* Divider ornament */
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin: 1rem 0;
+    }
+    .divider-line {
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--gold), transparent);
+    }
+    .divider-icon {
+      width: 8px; height: 8px;
+      background: var(--gold);
+      transform: rotate(45deg);
+    }
+
+
+    /* ============================================================
+       POURQUOI NOUS
+    ============================================================ */
+    #pourquoi {
+      background: var(--white);
+      position: relative;
+      overflow: hidden;
+    }
+    #pourquoi::before {
+      content: '';
+      position: absolute;
+      top: 0; right: 0;
+      width: 400px; height: 400px;
+      background: radial-gradient(circle, rgba(201,168,76,.07) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .pourquoi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    .pourquoi-card {
+      background: var(--cream);
+      border-radius: var(--radius-md);
+      padding: 2rem 1.75rem;
+      border: 1px solid transparent;
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+    .pourquoi-card::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--gold), var(--terra));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.4s ease;
+    }
+    .pourquoi-card:hover {
+      border-color: rgba(201,168,76,.25);
+      box-shadow: var(--shadow-md);
+      transform: translateY(-4px);
+      background: var(--white);
+    }
+    .pourquoi-card:hover::after { transform: scaleX(1); }
+
+    .pourquoi-icon {
+      width: 52px; height: 52px;
+      background: linear-gradient(135deg, rgba(201,168,76,.15), rgba(201,168,76,.05));
+      border-radius: var(--radius-sm);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.5rem;
+      margin-bottom: 1.25rem;
+      border: 1px solid rgba(201,168,76,.2);
+    }
+
+    .pourquoi-card h3 {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--navy);
+      margin-bottom: 0.6rem;
+    }
+
+    .pourquoi-card p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.75;
+    }
+
+    /* ============================================================
+       SERVICES
+    ============================================================ */
+    #services {
+      background: var(--navy);
+      position: relative;
+      overflow: hidden;
+    }
+    #services::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      opacity: 0.04;
+      background-image: radial-gradient(circle at 1px 1px, var(--gold) 1px, transparent 0);
+      background-size: 36px 36px;
+    }
+    #services .section-title { color: var(--white); }
+    #services .section-tag { color: var(--gold-light); }
+    #services .section-subtitle { color: rgba(255,255,255,.6); }
+
+    .services-tabs {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 3rem;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      padding: 0.7rem 1.8rem;
+      border-radius: 50px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      background: rgba(255,255,255,.07);
+      color: rgba(255,255,255,.6);
+      border: 1px solid rgba(255,255,255,.1);
+      transition: var(--transition);
+      letter-spacing: 0.02em;
+    }
+    .tab-btn:hover {
+      background: rgba(255,255,255,.12);
+      color: var(--white);
+    }
+    .tab-btn.active {
+      background: var(--gold);
+      color: var(--navy);
+      border-color: var(--gold);
+      font-weight: 700;
+    }
+
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+    }
+
+    .service-card {
+      background: rgba(255,255,255,.05);
+      border: 1px solid rgba(255,255,255,.08);
+      border-radius: var(--radius-md);
+      padding: 1.75rem;
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+    .service-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 2px;
+      background: linear-gradient(90deg, var(--gold), var(--terra));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.4s ease;
+    }
+    .service-card:hover {
+      background: rgba(255,255,255,.09);
+      border-color: rgba(201,168,76,.3);
+      transform: translateY(-3px);
+    }
+    .service-card:hover::before { transform: scaleX(1); }
+
+    .service-number {
+      font-family: var(--font-display);
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: rgba(201,168,76,.2);
+      line-height: 1;
+      margin-bottom: 0.75rem;
+    }
+
+    .service-card h3 {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--white);
+      margin-bottom: 0.6rem;
+    }
+    .service-card p {
+      font-size: 0.87rem;
+      color: rgba(255,255,255,.55);
+      line-height: 1.7;
+    }
+
+    /* Large feature service card */
+    .service-card.feature {
+      grid-column: span 2;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      background: rgba(201,168,76,.08);
+      border-color: rgba(201,168,76,.25);
+    }
+    .service-card.feature .service-visual {
+      background: rgba(255,255,255,.04);
+      border-radius: var(--radius-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      padding: 1rem;
+    }
+    .service-mini {
+      background: rgba(255,255,255,.06);
+      border-radius: 6px;
+      padding: 0.5rem 0.75rem;
+      font-size: 0.8rem;
+      color: rgba(255,255,255,.6);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .service-mini::before {
+      content: '✓';
+      color: var(--gold);
+      font-weight: 700;
+      font-size: 0.7rem;
+    }
+
+
+    /* ============================================================
+       PROCESSUS
+    ============================================================ */
+    #processus { background: var(--cream); }
+
+    .processus-steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+      position: relative;
+    }
+    .processus-steps::before {
+      content: '';
+      position: absolute;
+      top: 2.5rem;
+      left: 12.5%; right: 12.5%;
+      height: 2px;
+      background: linear-gradient(to right, var(--gold), var(--terra), var(--gold));
+      z-index: 0;
+    }
+
+    .step {
+      text-align: center;
+      padding: 0 1rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .step-circle {
+      width: 5rem; height: 5rem;
+      border-radius: 50%;
+      background: var(--white);
+      border: 2px solid var(--gold);
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 1.5rem;
+      font-family: var(--font-display);
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--gold-dark);
+      box-shadow: 0 0 0 6px var(--cream), var(--shadow-sm);
+      transition: var(--transition);
+    }
+    .step:hover .step-circle {
+      background: var(--gold);
+      color: var(--white);
+      box-shadow: 0 0 0 6px var(--cream), var(--shadow-md);
+    }
+
+    .step h3 {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--navy);
+      margin-bottom: 0.5rem;
+    }
+    .step p {
+      font-size: 0.87rem;
+      color: var(--text-muted);
+      line-height: 1.7;
+    }
+
+
+    /* ============================================================
+       CHIFFRES & GARANTIES
+    ============================================================ */
+    #chiffres {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 60%, #1a1035 100%);
+      position: relative;
+      overflow: hidden;
+    }
+    #chiffres::after {
+      content: '';
+      position: absolute;
+      top: -50%; right: -20%;
+      width: 600px; height: 600px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(201,168,76,.1) 0%, transparent 65%);
+    }
+
+    .chiffres-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2rem;
+    }
+
+    .chiffre-item {
+      text-align: center;
+      padding: 2rem 1rem;
+    }
+    .chiffre-num {
+      font-family: var(--font-display);
+      font-size: 3.5rem;
+      font-weight: 700;
+      color: var(--gold);
+      line-height: 1;
+      margin-bottom: 0.5rem;
+    }
+    .chiffre-label {
+      font-size: 0.88rem;
+      color: rgba(255,255,255,.55);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    .chiffre-divider {
+      width: 30px; height: 2px;
+      background: var(--gold);
+      margin: 0.75rem auto;
+    }
+
+
+    /* ============================================================
+       TÉMOIGNAGES
+    ============================================================ */
+    #temoignages { background: var(--white); }
+
+    .temoignages-slider {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .temoignages-track {
+      display: flex;
+      gap: 1.5rem;
+      transition: transform 0.5s cubic-bezier(0.4,0,0.2,1);
+      will-change: transform;
+      touch-action: pan-y;
+    }
+
+    .temoignage-card {
+      background: var(--cream);
+      border-radius: var(--radius-md);
+      padding: 2rem;
+      min-width: calc(33.333% - 1rem);
+      border: 1px solid var(--cream-dark);
+      flex-shrink: 0;
+      transition: var(--transition);
+    }
+    .temoignage-card:hover {
+      box-shadow: var(--shadow-md);
+      border-color: rgba(201,168,76,.25);
+    }
+
+    .stars {
+      color: var(--gold);
+      font-size: 1rem;
+      letter-spacing: 2px;
+      margin-bottom: 1rem;
+    }
+
+    .temoignage-text {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-style: italic;
+      color: var(--text-main);
+      line-height: 1.7;
+      margin-bottom: 1.5rem;
+    }
+
+    .temoignage-author {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .author-avatar {
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--white);
+      flex-shrink: 0;
+    }
+    .author-name {
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--text-main);
+    }
+    .author-role {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .slider-controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1.5rem;
+      margin-top: 2.5rem;
+    }
+
+    .slider-btn {
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      background: var(--cream-dark);
+      border: 1px solid var(--cream-dark);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem;
+      color: var(--navy);
+      transition: var(--transition);
+    }
+    .slider-btn:hover {
+      background: var(--gold);
+      color: var(--white);
+      border-color: var(--gold);
+    }
+
+    .slider-dots {
+      display: flex;
+      gap: 0.5rem;
+    }
+    .dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: var(--cream-dark);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .dot.active {
+      background: var(--gold);
+      width: 24px;
+      border-radius: 4px;
+    }
+
+
+    /* ============================================================
+       À PROPOS
+    ============================================================ */
+    #apropos {
+      background: var(--cream);
+      overflow: hidden;
+    }
+
+    .apropos-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+
+    .apropos-visual {
+      position: relative;
+    }
+
+    .apropos-main-card {
+      background: var(--navy);
+      border-radius: var(--radius-lg);
+      padding: 3rem 2.5rem;
+      color: var(--white);
+      position: relative;
+      overflow: hidden;
+    }
+    .apropos-main-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--gold), var(--terra));
+    }
+    .apropos-main-card .arabic-motif {
+      font-family: 'Arial', sans-serif;
+      font-size: 5rem;
+      color: rgba(201,168,76,.1);
+      position: absolute;
+      top: 1rem;
+      right: 1.5rem;
+      line-height: 1;
+    }
+
+    .apropos-quote {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      font-style: italic;
+      font-weight: 300;
+      line-height: 1.5;
+      margin-bottom: 1.5rem;
+      color: var(--cream);
+    }
+    .apropos-quote span { color: var(--gold); }
+
+    .valeurs-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      margin-top: 1.5rem;
+    }
+    .valeur-item {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 0.9rem;
+      color: rgba(255,255,255,.7);
+    }
+    .valeur-dot {
+      width: 28px; height: 28px;
+      border-radius: 50%;
+      background: rgba(201,168,76,.15);
+      border: 1px solid rgba(201,168,76,.3);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.7rem;
+      color: var(--gold);
+      flex-shrink: 0;
+    }
+
+    .apropos-floating {
+      position: absolute;
+      bottom: -2rem;
+      right: -2rem;
+      background: var(--gold);
+      border-radius: var(--radius-md);
+      padding: 1.5rem;
+      text-align: center;
+      box-shadow: var(--shadow-lg);
+    }
+    .apropos-floating-num {
+      font-family: var(--font-display);
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1;
+    }
+    .apropos-floating-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--navy-mid);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-top: 0.25rem;
+    }
+
+    .apropos-content h2 {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 3.5vw, 2.8rem);
+      font-weight: 300;
+      color: var(--navy);
+      line-height: 1.2;
+      margin-bottom: 1.5rem;
+    }
+    .apropos-content h2 strong { font-weight: 700; color: var(--gold-dark); }
+
+    .apropos-content p {
+      font-size: 0.97rem;
+      color: var(--text-muted);
+      line-height: 1.85;
+      margin-bottom: 1.25rem;
+    }
+
+    .apropos-pillars {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+    .pillar {
+      background: var(--white);
+      border-radius: var(--radius-sm);
+      padding: 1.25rem;
+      border-left: 3px solid var(--gold);
+    }
+    .pillar h4 {
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 0.35rem;
+    }
+    .pillar p {
+      font-size: 0.83rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+      margin: 0;
+    }
+
+
+    /* ============================================================
+       PLATEFORMES
+    ============================================================ */
+    #plateformes {
+      background: var(--white);
+      padding: 4rem 0;
+    }
+    .plateformes-label {
+      text-align: center;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 2rem;
+    }
+    .plateformes-logos {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+    .plateforme-badge {
+      background: var(--cream);
+      border: 1px solid var(--cream-dark);
+      border-radius: var(--radius-sm);
+      padding: 0.75rem 1.5rem;
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      transition: var(--transition);
+    }
+    .plateforme-badge:hover {
+      border-color: var(--gold);
+      color: var(--gold-dark);
+      transform: translateY(-2px);
+    }
+
+
+    /* ============================================================
+       CONTACT (WhatsApp uniquement)
+    ============================================================ */
+    #contact {
+      background: var(--navy);
+      position: relative;
+      overflow: hidden;
+    }
+    #contact::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      opacity: 0.03;
+      background-image: repeating-linear-gradient(0deg, var(--gold) 0, var(--gold) 1px, transparent 0, transparent 60px);
+    }
+    #contact .section-title { color: var(--white); }
+    #contact .section-tag { color: var(--gold-light); }
+    #contact .section-subtitle { color: rgba(255,255,255,.55); }
+
+    .contact-inner {
+      max-width: 760px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2.5rem;
+      text-align: center;
+    }
+
+    .contact-info-row {
+      display: flex;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+      justify-content: center;
+      width: 100%;
+    }
+    .contact-info-chip {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(255,255,255,.1);
+      border-radius: var(--radius-sm);
+      padding: 0.75rem 1.25rem;
+      font-size: 0.88rem;
+      color: rgba(255,255,255,.7);
+    }
+    .contact-info-chip .chip-icon { font-size: 1.1rem; }
+    .contact-info-chip strong { color: var(--gold-light); }
+
+    .wa-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      width: 100%;
+    }
+    .wa-card {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      background: rgba(255,255,255,.05);
+      border: 1px solid rgba(37,211,102,.2);
+      border-radius: var(--radius-md);
+      padding: 1.25rem 1.5rem;
+      transition: var(--transition);
+      text-align: left;
+    }
+    .wa-card:hover,
+    .wa-card:focus {
+      background: rgba(37,211,102,.1);
+      border-color: rgba(37,211,102,.5);
+      transform: translateY(-3px);
+      box-shadow: 0 8px 24px rgba(37,211,102,.2);
+      outline: none;
+    }
+    .wa-card-icon { font-size: 1.6rem; flex-shrink: 0; }
+    .wa-card-title {
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--white);
+      margin-bottom: 0.15rem;
+    }
+    .wa-card-sub {
+      font-size: 0.78rem;
+      color: rgba(255,255,255,.45);
+    }
+    .wa-card-arrow {
+      margin-left: auto;
+      color: #25D366;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+
+    .btn-wa-main {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      background: #25D366;
+      color: var(--white);
+      padding: 1.1rem 2.5rem;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 1.05rem;
+      transition: var(--transition);
+      letter-spacing: 0.02em;
+    }
+    .btn-wa-main:hover,
+    .btn-wa-main:focus {
+      background: #1ebe5a;
+      transform: translateY(-3px);
+      box-shadow: 0 14px 40px rgba(37,211,102,.45);
+      outline: none;
+    }
+    .btn-wa-main .wa-icon { font-size: 1.4rem; }
+
+    .contact-reassure {
+      font-size: 0.82rem;
+      color: rgba(255,255,255,.35);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    /* ============================================================
+       FOOTER
+    ============================================================ */
+    footer {
+      background: #07111e;
+      padding: 3rem 0 1.5rem;
+      color: rgba(255,255,255,.45);
+    }
+    .footer-inner {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 3rem;
+      padding-bottom: 2.5rem;
+      border-bottom: 1px solid rgba(255,255,255,.08);
+      margin-bottom: 1.5rem;
+    }
+    .footer-brand .nav-logo-text {
+      font-size: 1.8rem;
+      display: block;
+      margin-bottom: 0.75rem;
+    }
+    .footer-brand p {
+      font-size: 0.87rem;
+      line-height: 1.8;
+      max-width: 260px;
+    }
+    .footer-col h4 {
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,.7);
+      margin-bottom: 1rem;
+    }
+    .footer-col ul { list-style: none; }
+    .footer-col li { margin-bottom: 0.55rem; }
+    .footer-col a {
+      font-size: 0.87rem;
+      color: rgba(255,255,255,.4);
+      transition: color 0.25s;
+    }
+    .footer-col a:hover { color: var(--gold-light); }
+    .footer-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.82rem;
+    }
+    .footer-social {
+      display: flex;
+      gap: 0.75rem;
+    }
+    .social-btn {
+      width: 34px; height: 34px;
+      border-radius: 50%;
+      background: rgba(255,255,255,.07);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.85rem;
+      transition: var(--transition);
+    }
+    .social-btn:hover {
+      background: var(--gold);
+      color: var(--navy);
+    }
+
+    /* Floating WA button */
+    .float-wa {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      width: 58px; height: 58px;
+      background: #25D366;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.6rem;
+      box-shadow: 0 6px 25px rgba(37,211,102,.5);
+      z-index: 900;
+      transition: var(--transition);
+      animation: floatBounce 3s ease infinite;
+    }
+    .float-wa:hover {
+      transform: scale(1.1);
+      box-shadow: 0 10px 35px rgba(37,211,102,.6);
+    }
+    @keyframes floatBounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+
+    /* ============================================================
+       RESPONSIVE
+    ============================================================ */
+    @media (max-width: 1024px) {
+      .hero-content { grid-template-columns: 1fr; gap: 3rem; }
+      .hero-visual { display: grid; grid-template-columns: 1fr 1fr; }
+      .pourquoi-grid { grid-template-columns: repeat(2, 1fr); }
+      .services-grid { grid-template-columns: repeat(2, 1fr); }
+      .service-card.feature { grid-column: span 2; }
+      .processus-steps { grid-template-columns: repeat(2, 1fr); gap: 3rem; }
+      .processus-steps::before { display: none; }
+      .chiffres-grid { grid-template-columns: repeat(2, 1fr); }
+      .apropos-layout { grid-template-columns: 1fr; gap: 3rem; }
+      .apropos-floating { display: none; }
+      .footer-inner { grid-template-columns: 1fr 1fr; gap: 2rem; }
+      .temoignage-card { min-width: calc(50% - 0.75rem); }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      .hero-content { padding-top: 7rem; }
+      .hero-title { font-size: 2.4rem; }
+      .hero-visual { grid-template-columns: 1fr; }
+      .hero-card-row { grid-template-columns: 1fr 1fr; }
+      .pourquoi-grid { grid-template-columns: 1fr; }
+      .services-grid { grid-template-columns: 1fr; }
+      .service-card.feature { grid-column: span 1; grid-template-columns: 1fr; }
+      .processus-steps { grid-template-columns: 1fr; gap: 2rem; }
+      .chiffres-grid { grid-template-columns: repeat(2, 1fr); }
+      .apropos-pillars { grid-template-columns: 1fr; }
+      .wa-grid { grid-template-columns: 1fr; }
+      .footer-inner { grid-template-columns: 1fr; gap: 1.75rem; }
+      .footer-bottom { flex-direction: column; gap: 1rem; text-align: center; }
+      .temoignage-card { min-width: calc(100% - 0); }
+      section { padding: 4rem 0; }
+    }
+
+    @media (max-width: 480px) {
+      .hero-actions { flex-direction: column; }
+      .hero-actions a, .hero-actions button { width: 100%; justify-content: center; text-align: center; }
+      .chiffres-grid { grid-template-columns: 1fr 1fr; gap: 1rem; }
+      .slider-controls { gap: 0.75rem; }
+      .btn-wa-main { padding: 1rem 1.75rem; font-size: 0.95rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ============================================================
+       NAVIGATION
+  ============================================================ -->
+  <nav id="navbar" aria-label="Navigation principale">
+    <a href="#hero" class="nav-logo" aria-label="DarPrestige — Accueil">
+      <div class="nav-logo-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      </div>
+      <span class="nav-logo-text">Dar<span>Prestige</span></span>
+    </a>
+
+    <ul class="nav-links" role="list">
+      <li><a href="#pourquoi">Pourquoi nous</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#processus">Processus</a></li>
+      <li><a href="#apropos">À propos</a></li>
+      <li><a href="#contact" class="nav-cta">WhatsApp</a></li>
+    </ul>
+
+    <button
+      class="hamburger"
+      id="hamburger"
+      type="button"
+      aria-label="Ouvrir le menu"
+      aria-expanded="false"
+      aria-controls="mobileNav"
+    >
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- Mobile nav -->
+  <nav
+    class="nav-mobile"
+    id="mobileNav"
+    aria-label="Menu mobile"
+    aria-hidden="true"
+  >
+    <button class="nav-mobile-close" id="mobileClose" type="button" aria-label="Fermer le menu">✕</button>
+    <a href="#pourquoi" class="mobile-link">Pourquoi nous</a>
+    <a href="#services" class="mobile-link">Services</a>
+    <a href="#processus" class="mobile-link">Processus</a>
+    <a href="#apropos" class="mobile-link">À propos</a>
+    <a href="#contact" class="mobile-link">Contact WhatsApp</a>
+  </nav>
+
+  <main id="main-content">
+
+  <!-- ============================================================
+       HERO
+  ============================================================ -->
+  <section id="hero" aria-label="Présentation DarPrestige">
+    <div class="hero-pattern" aria-hidden="true"></div>
+    <div class="hero-glow" aria-hidden="true"></div>
+    <div class="hero-glow-2" aria-hidden="true"></div>
+    <div class="hero-border-top" aria-hidden="true"></div>
+
+    <div class="hero-content container">
+      <!-- Left: Text -->
+      <div class="hero-text" style="animation: heroFadeUp 0.9s ease 0.2s both;">
+        <div class="hero-badge">Maroc · Service premium</div>
+        <h1 class="hero-title">
+          Votre bien mérite<br>
+          <strong>une visibilité</strong>
+          <em>d'exception.</em>
+        </h1>
+        <p class="hero-subtitle">
+          De la publication de votre annonce à la gestion complète de votre location,
+          nous transformons votre bien immobilier en actif performant — avec rigueur,
+          transparence et réactivité 7j/7.
+        </p>
+        <div class="hero-actions">
+          <a href="#contact" class="btn-primary">
+            Demander un devis gratuit
+            <span>→</span>
+          </a>
+          <a href="https://wa.me/212600000000" target="_blank" rel="noopener noreferrer" class="btn-whatsapp" aria-label="Écrire sur WhatsApp">
+            <span>💬</span> WhatsApp direct
+          </a>
+        </div>
+      </div>
+
+      <!-- Right: Cards -->
+      <div class="hero-visual" style="animation: heroFadeUp 0.9s ease 0.5s both;">
+        <div class="hero-card">
+          <div class="hero-card-row">
+            <div class="hero-stat">
+              <div class="hero-stat-num">+300</div>
+              <div class="hero-stat-label">Biens publiés</div>
+            </div>
+            <div class="hero-stat">
+              <div class="hero-stat-num">97%</div>
+              <div class="hero-stat-label">Taux satisfaction</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-card">
+          <ul class="hero-service-list">
+            <li>📸 Shooting photo &amp; vidéo professionnel</li>
+            <li>📢 Diffusion Avito, Mubawab, Instagram, TikTok</li>
+            <li>🏠 Gestion Airbnb &amp; location courte durée</li>
+            <li>🔑 Conciergerie check-in / check-out</li>
+            <li>📊 Optimisation tarifaire dynamique</li>
+          </ul>
+        </div>
+
+        <div class="hero-trust">
+          <span class="hero-trust-icon">🛡️</span>
+          <div class="hero-trust-text">
+            <strong>Garantie résultat ou remboursement</strong>
+            Votre annonce en ligne sous 48h ou nous vous offrons le premier mois.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-scroll">
+      <span>Découvrir</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       PLATEFORMES
+  ============================================================ -->
+  <div id="plateformes">
+    <div class="container">
+      <p class="plateformes-label">Diffusion sur toutes les plateformes clés</p>
+      <div class="plateformes-logos">
+        <div class="plateforme-badge">🏡 Avito.ma</div>
+        <div class="plateforme-badge">🔍 Mubawab</div>
+        <div class="plateforme-badge">📘 Facebook Marketplace</div>
+        <div class="plateforme-badge">📸 Instagram</div>
+        <div class="plateforme-badge">🎵 TikTok</div>
+        <div class="plateforme-badge">🏠 Airbnb</div>
+        <div class="plateforme-badge">🌐 Booking.com</div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ============================================================
+       POURQUOI NOUS CHOISIR
+  ============================================================ -->
+  <section id="pourquoi">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-tag">Nos différences</div>
+        <h2 class="section-title">Pourquoi <strong>DarPrestige</strong><br>est un choix <em>évident</em></h2>
+        <p class="section-subtitle">
+          Sur un marché immobilier marocain en pleine évolution, nous combinons l'expertise locale
+          et les meilleurs outils digitaux pour maximiser la valeur de votre bien.
+        </p>
+        <div class="divider"><div class="divider-line"></div><div class="divider-icon"></div><div class="divider-line"></div></div>
+      </div>
+
+      <div class="pourquoi-grid">
+        <div class="pourquoi-card reveal delay-1">
+          <div class="pourquoi-icon">📸</div>
+          <h3>Visuels haut de gamme</h3>
+          <p>Photos HDR, vidéos 4K et visites virtuelles à 360° réalisées par des photographes professionnels spécialisés en immobilier. Vos annonces se démarquent immédiatement.</p>
+        </div>
+        <div class="pourquoi-card reveal delay-2">
+          <div class="pourquoi-icon">⚡</div>
+          <h3>Réactivité garantie</h3>
+          <p>Réponse en moins de 2 heures via WhatsApp. Votre annonce est en ligne sous 48h. Chaque prospect reçoit une réponse personnalisée le jour même.</p>
+        </div>
+        <div class="pourquoi-card reveal delay-3">
+          <div class="pourquoi-icon">📊</div>
+          <h3>Diffusion multi-plateformes</h3>
+          <p>Une seule commande, une visibilité maximale : Avito, Mubawab, Facebook Marketplace, Instagram Reels, TikTok et Airbnb — tout est géré pour vous.</p>
+        </div>
+        <div class="pourquoi-card reveal delay-4">
+          <div class="pourquoi-icon">🔑</div>
+          <h3>Service clé en main</h3>
+          <p>De la création de l'annonce jusqu'à la signature du contrat ou l'accueil de vos locataires : nous gérons chaque étape pour vous libérer de toute contrainte.</p>
+        </div>
+        <div class="pourquoi-card reveal delay-5">
+          <div class="pourquoi-icon">💰</div>
+          <h3>Tarification transparente</h3>
+          <p>Pas de frais cachés, pas de surprises. Nos forfaits sont clairs, notre commission annoncée dès le départ. Vous savez exactement pour quoi vous payez.</p>
+        </div>
+        <div class="pourquoi-card reveal delay-1">
+          <div class="pourquoi-icon">🛡️</div>
+          <h3>Confiance et sécurité</h3>
+          <p>Vérification des locataires, contrats conformes à la législation marocaine, suivi régulier de votre bien et rapports mensuels détaillés pour les propriétaires.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       SERVICES
+  ============================================================ -->
+  <section id="services">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-tag">Ce que nous faisons</div>
+        <h2 class="section-title">Nos <strong>services</strong><br>immobiliers &amp; <em>conciergerie</em></h2>
+        <p class="section-subtitle">
+          Deux piliers complémentaires pour maximiser la visibilité et le rendement de votre bien immobilier au Maroc.
+        </p>
+      </div>
+
+      <!-- Tabs -->
+      <div
+        class="services-tabs reveal"
+        role="tablist"
+        aria-label="Choisir une catégorie de services"
+      >
+        <button class="tab-btn active" type="button" role="tab" id="tab-btn-pub" aria-selected="true" aria-controls="tab-pub" data-tab="pub">📢 Publicité Immobilière</button>
+        <button class="tab-btn" type="button" role="tab" id="tab-btn-conc" aria-selected="false" aria-controls="tab-conc" data-tab="conc">🏠 Conciergerie</button>
+      </div>
+
+      <!-- Tab: Publicité -->
+      <div class="tab-panel active" id="tab-pub" role="tabpanel" aria-labelledby="tab-btn-pub" tabindex="0">
+        <div class="services-grid">
+          <div class="service-card feature reveal">
+            <div class="service-content">
+              <div class="service-number">01</div>
+              <h3>Shooting photo &amp; vidéo professionnel</h3>
+              <p>Mise en scène home staging, photos HDR intérieur/extérieur, vidéo drone, visite virtuelle 360°. Vos annonces captivent les acheteurs et locataires dès le premier regard.</p>
+            </div>
+            <div class="service-visual">
+              <div class="service-mini">Photos HDR grand angle</div>
+              <div class="service-mini">Vidéo drone extérieur</div>
+              <div class="service-mini">Visite virtuelle 360°</div>
+              <div class="service-mini">Home staging conseils</div>
+              <div class="service-mini">Retouche professionnelle</div>
+              <div class="service-mini">Livraison sous 48h</div>
+            </div>
+          </div>
+
+          <div class="service-card reveal delay-1">
+            <div class="service-number">02</div>
+            <h3>Rédaction d'annonces optimisées</h3>
+            <p>Textes accrocheurs, descriptions SEO-friendly, valorisation des atouts du bien. Copywriting adapté à chaque plateforme (Avito, Instagram, Facebook).</p>
+          </div>
+
+          <div class="service-card reveal delay-2">
+            <div class="service-number">03</div>
+            <h3>Diffusion multi-plateformes</h3>
+            <p>Publication simultanée sur Avito.ma, Mubawab, Facebook Marketplace, Instagram, TikTok et les principales plateformes de location saisonnière.</p>
+          </div>
+
+          <div class="service-card reveal delay-3">
+            <div class="service-number">04</div>
+            <h3>Campagnes réseaux sociaux</h3>
+            <p>Reels Instagram, vidéos TikTok, stories et publicités ciblées pour atteindre les acheteurs/locataires actifs selon leur profil démographique et géographique.</p>
+          </div>
+
+          <div class="service-card reveal delay-4">
+            <div class="service-number">05</div>
+            <h3>Rapport de performance</h3>
+            <p>Tableau de bord mensuel avec le nombre de vues, contacts reçus, taux de conversion et recommandations pour améliorer la visibilité de votre annonce.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab: Conciergerie -->
+      <div class="tab-panel" id="tab-conc" role="tabpanel" aria-labelledby="tab-btn-conc" tabindex="0" hidden>
+        <div class="services-grid">
+          <div class="service-card feature reveal">
+            <div class="service-content">
+              <div class="service-number">01</div>
+              <h3>Gestion Airbnb &amp; location courte durée</h3>
+              <p>Création et optimisation de votre profil Airbnb, gestion des réservations, réponses aux messages, calendrier de disponibilité et maximisation du taux d'occupation.</p>
+            </div>
+            <div class="service-visual">
+              <div class="service-mini">Création profil Airbnb</div>
+              <div class="service-mini">Optimisation des tarifs</div>
+              <div class="service-mini">Gestion des avis clients</div>
+              <div class="service-mini">Synchronisation Booking</div>
+              <div class="service-mini">Communication voyageurs</div>
+              <div class="service-mini">Rapport mensuel revenus</div>
+            </div>
+          </div>
+
+          <div class="service-card reveal delay-1">
+            <div class="service-number">02</div>
+            <h3>Check-in &amp; check-out</h3>
+            <p>Accueil personnalisé de vos locataires et voyageurs, remise des clés, état des lieux d'entrée et de sortie, guide de bienvenue et assistance 24/7.</p>
+          </div>
+
+          <div class="service-card reveal delay-2">
+            <div class="service-number">03</div>
+            <h3>Ménage &amp; linge hôtelier</h3>
+            <p>Nettoyage professionnel entre chaque séjour, linge de qualité hôtelière, réassort des produits d'accueil. Votre bien toujours impeccable pour chaque locataire.</p>
+          </div>
+
+          <div class="service-card reveal delay-3">
+            <div class="service-number">04</div>
+            <h3>Maintenance &amp; interventions</h3>
+            <p>Petites réparations rapides, coordination avec artisans de confiance, suivi préventif. Votre bien est entretenu comme si vous étiez sur place.</p>
+          </div>
+
+          <div class="service-card reveal delay-4">
+            <div class="service-number">05</div>
+            <h3>Optimisation tarifaire dynamique</h3>
+            <p>Analyse des prix du marché en temps réel, ajustement saisonnier, gestion des périodes creuses. Maximisez vos revenus locatifs tout au long de l'année.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       PROCESSUS
+  ============================================================ -->
+  <section id="processus">
+    <div class="container">
+      <div class="section-header center reveal">
+        <div class="section-tag">Notre méthode</div>
+        <h2 class="section-title">Comment ça <strong>marche</strong> ?</h2>
+        <p class="section-subtitle">
+          Un processus simple, transparent et efficace — vous n'avez qu'à nous confier votre bien,
+          nous nous occupons du reste.
+        </p>
+      </div>
+
+      <div class="processus-steps">
+        <div class="step reveal delay-1">
+          <div class="step-circle">1</div>
+          <h3>Consultation gratuite</h3>
+          <p>Nous analysons votre bien, vos objectifs et votre budget. Devis personnalisé sous 24h, sans engagement.</p>
+        </div>
+        <div class="step reveal delay-2">
+          <div class="step-circle">2</div>
+          <h3>Shooting &amp; création</h3>
+          <p>Notre équipe se déplace, réalise les visuels et rédige les annonces optimisées pour chaque plateforme.</p>
+        </div>
+        <div class="step reveal delay-3">
+          <div class="step-circle">3</div>
+          <h3>Publication &amp; diffusion</h3>
+          <p>Mise en ligne simultanée sur toutes les plateformes, lancement des campagnes réseaux sociaux ciblées.</p>
+        </div>
+        <div class="step reveal delay-4">
+          <div class="step-circle">4</div>
+          <h3>Suivi &amp; résultats</h3>
+          <p>Rapport de performance hebdomadaire, gestion des contacts et optimisation continue jusqu'à la signature.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       CHIFFRES CLÉS
+  ============================================================ -->
+  <section id="chiffres">
+    <div class="container">
+      <div class="chiffres-grid">
+        <div class="chiffre-item reveal delay-1">
+          <div class="chiffre-num">+300</div>
+          <div class="chiffre-divider"></div>
+          <div class="chiffre-label">Biens publiés</div>
+        </div>
+        <div class="chiffre-item reveal delay-2">
+          <div class="chiffre-num">48h</div>
+          <div class="chiffre-divider"></div>
+          <div class="chiffre-label">Délai de mise en ligne</div>
+        </div>
+        <div class="chiffre-item reveal delay-3">
+          <div class="chiffre-num">97%</div>
+          <div class="chiffre-divider"></div>
+          <div class="chiffre-label">Clients satisfaits</div>
+        </div>
+        <div class="chiffre-item reveal delay-4">
+          <div class="chiffre-num">7j/7</div>
+          <div class="chiffre-divider"></div>
+          <div class="chiffre-label">Disponibilité WhatsApp</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       TÉMOIGNAGES
+  ============================================================ -->
+  <section id="temoignages">
+    <div class="container">
+      <div class="section-header center reveal">
+        <div class="section-tag">Ce qu'ils disent</div>
+        <h2 class="section-title">Ils nous ont <strong>fait confiance</strong></h2>
+        <p class="section-subtitle">
+          Des propriétaires et investisseurs de Casablanca à Marrakech partagent leur expérience avec DarPrestige.
+        </p>
+      </div>
+
+      <div class="temoignages-slider reveal">
+        <div class="temoignages-track" id="sliderTrack">
+
+          <div class="temoignage-card">
+            <div class="stars">★★★★★</div>
+            <p class="temoignage-text">
+              « J'avais un appartement à Casablanca vide depuis 4 mois. Après le shooting et la diffusion par DarPrestige, j'avais 3 demandes sérieuses en une semaine. Service impeccable. »
+            </p>
+            <div class="temoignage-author">
+              <div class="author-avatar" style="background: linear-gradient(135deg, #C9A84C, #9E7A2A);">K</div>
+              <div>
+                <div class="author-name">Karim B.</div>
+                <div class="author-role">Propriétaire, Casablanca</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="temoignage-card">
+            <div class="stars">★★★★★</div>
+            <p class="temoignage-text">
+              « Mon riad sur Airbnb stagnait. En un mois avec DarPrestige, le taux d'occupation est passé de 40% à 85%. Les photos professionnelles ont tout changé. »
+            </p>
+            <div class="temoignage-author">
+              <div class="author-avatar" style="background: linear-gradient(135deg, #B5533C, #8B3A25);">S</div>
+              <div>
+                <div class="author-name">Salma E.</div>
+                <div class="author-role">Investisseur, Marrakech</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="temoignage-card">
+            <div class="stars">★★★★★</div>
+            <p class="temoignage-text">
+              « Sérieux, réactifs et professionnels. Ils ont géré mon appartement à Tanger de A à Z pendant que j'étais en France. Pas un seul problème en 8 mois. »
+            </p>
+            <div class="temoignage-author">
+              <div class="author-avatar" style="background: linear-gradient(135deg, #1E3A56, #0E1C2F);">Y</div>
+              <div>
+                <div class="author-name">Youssef A.</div>
+                <div class="author-role">Propriétaire expatrié, Tanger</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="temoignage-card">
+            <div class="stars">★★★★★</div>
+            <p class="temoignage-text">
+              « Notre agence immobilière fait appel à DarPrestige pour tous nos biens premium. Qualité irréprochable des visites virtuelles, les clients sont toujours impressionnés. »
+            </p>
+            <div class="temoignage-author">
+              <div class="author-avatar" style="background: linear-gradient(135deg, #C9A84C, #B5533C);">N</div>
+              <div>
+                <div class="author-name">Nadia R.</div>
+                <div class="author-role">Directrice agence, Rabat</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="temoignage-card">
+            <div class="stars">★★★★★</div>
+            <p class="temoignage-text">
+              « WhatsApp actif, réponses rapides, équipe à l'écoute. Ils ont vendu mon villa d'Agadir en 3 semaines grâce à une campagne TikTok ciblée. Résultats bluffants. »
+            </p>
+            <div class="temoignage-author">
+              <div class="author-avatar" style="background: linear-gradient(135deg, #2D6A4F, #1B4332);">H</div>
+              <div>
+                <div class="author-name">Hassan M.</div>
+                <div class="author-role">Vendeur, Agadir</div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="slider-controls reveal" role="group" aria-label="Navigation du carrousel">
+        <button class="slider-btn" id="sliderPrev" type="button" aria-label="Témoignage précédent">←</button>
+        <div class="slider-dots" id="sliderDots" role="group" aria-label="Pages du carrousel"></div>
+        <button class="slider-btn" id="sliderNext" type="button" aria-label="Témoignage suivant">→</button>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       À PROPOS
+  ============================================================ -->
+  <section id="apropos">
+    <div class="container">
+      <div class="apropos-layout">
+
+        <div class="apropos-visual reveal-left">
+          <div class="apropos-main-card">
+            <div class="arabic-motif">◈</div>
+            <p class="apropos-quote">
+              « Chaque bien mérite d'être présenté avec <span>l'excellence</span> qu'il représente. »
+            </p>
+            <p style="font-size:.88rem; color:rgba(255,255,255,.5); margin-bottom:1.5rem;">
+              Notre équipe est née de la frustration des propriétaires marocains face à des annonces
+              médiocres et un suivi inexistant. Nous avons décidé de changer cela.
+            </p>
+            <ul class="valeurs-list">
+              <li class="valeur-item">
+                <span class="valeur-dot">✦</span>
+                Transparence totale sur les prix et les résultats
+              </li>
+              <li class="valeur-item">
+                <span class="valeur-dot">✦</span>
+                Réactivité : jamais de client laissé sans réponse
+              </li>
+              <li class="valeur-item">
+                <span class="valeur-dot">✦</span>
+                Excellence des visuels, toujours
+              </li>
+              <li class="valeur-item">
+                <span class="valeur-dot">✦</span>
+                Ancrage local, expertise nationale
+              </li>
+            </ul>
+          </div>
+          <div class="apropos-floating">
+            <div class="apropos-floating-num">5★</div>
+            <div class="apropos-floating-label">Note moyenne</div>
+          </div>
+        </div>
+
+        <div class="apropos-content reveal-right">
+          <div class="section-tag">Notre histoire</div>
+          <h2>Une équipe <strong>marocaine</strong><br>pour le marché <em>marocain</em></h2>
+          <p>
+            DarPrestige est né à Casablanca d'une conviction simple : le marché immobilier marocain
+            mérite des services à la hauteur de ses ambitions. Propriétaires, investisseurs et agences
+            méritent des outils modernes, des visuels professionnels et un suivi humain.
+          </p>
+          <p>
+            Notre équipe pluridisciplinaire réunit des photographes, vidéastes, experts en marketing
+            digital, gestionnaires Airbnb et spécialistes immobiliers. Ensemble, nous couvrons
+            Casablanca, Marrakech, Rabat, Tanger, Agadir et toutes les grandes villes du royaume.
+          </p>
+
+          <div class="apropos-pillars">
+            <div class="pillar">
+              <h4>🎯 Notre Mission</h4>
+              <p>Maximiser la valeur et la visibilité de chaque bien immobilier confié.</p>
+            </div>
+            <div class="pillar">
+              <h4>🔭 Notre Vision</h4>
+              <p>Devenir la référence nationale de la publicité immobilière digitale au Maroc.</p>
+            </div>
+            <div class="pillar">
+              <h4>🤝 Nos Valeurs</h4>
+              <p>Transparence, excellence, réactivité et respect de nos clients.</p>
+            </div>
+            <div class="pillar">
+              <h4>🇲🇦 Notre Ancrage</h4>
+              <p>100% marocain, présent dans les 5 grandes métropoles du royaume.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       CONTACT
+  ============================================================ -->
+  <section id="contact">
+    <div class="container">
+      <div class="section-header center reveal">
+        <div class="section-tag">Parlons-en</div>
+        <h2 class="section-title">Prêt à valoriser<br><strong>votre bien</strong> ?</h2>
+        <p class="section-subtitle">
+          Contactez-nous directement sur WhatsApp — réponse garantie en moins de 2h, 7j/7.
+        </p>
+      </div>
+
+      <div class="contact-inner">
+        <div class="contact-info-row reveal">
+          <div class="contact-info-chip">
+            <span class="chip-icon" aria-hidden="true">📍</span>
+            <div><strong>Couverture nationale</strong> Casa · Rabat · Marrakech · Tanger · Agadir</div>
+          </div>
+          <div class="contact-info-chip">
+            <span class="chip-icon" aria-hidden="true">🕐</span>
+            <div><strong>Disponibilité WhatsApp</strong> 7j/7 — 9h à 21h (urgences : 24h/24)</div>
+          </div>
+        </div>
+
+        <div class="wa-grid reveal">
+          <a href="https://wa.me/212600000000?text=Bonjour%20DarPrestige%20!%20Je%20souhaite%20un%20devis%20pour%20la%20publicit%C3%A9%20immobili%C3%A8re%20de%20mon%20bien." target="_blank" rel="noopener noreferrer" class="wa-card" aria-label="Demander un devis pour la publicité immobilière via WhatsApp">
+            <span class="wa-card-icon" aria-hidden="true">📸</span>
+            <div><div class="wa-card-title">Publicité immobilière</div><div class="wa-card-sub">Shooting · Annonces · Diffusion</div></div>
+            <span class="wa-card-arrow" aria-hidden="true">→</span>
+          </a>
+
+          <a href="https://wa.me/212600000000?text=Bonjour%20DarPrestige%20!%20Je%20souhaite%20des%20infos%20sur%20la%20gestion%20Airbnb%20de%20mon%20bien." target="_blank" rel="noopener noreferrer" class="wa-card" aria-label="Demander des informations sur la gestion Airbnb via WhatsApp">
+            <span class="wa-card-icon" aria-hidden="true">🏠</span>
+            <div><div class="wa-card-title">Gestion Airbnb</div><div class="wa-card-sub">Réservations · Check-in · Revenus</div></div>
+            <span class="wa-card-arrow" aria-hidden="true">→</span>
+          </a>
+
+          <a href="https://wa.me/212600000000?text=Bonjour%20DarPrestige%20!%20Je%20souhaite%20en%20savoir%20plus%20sur%20vos%20services%20de%20conciergerie." target="_blank" rel="noopener noreferrer" class="wa-card" aria-label="Demander des informations sur la conciergerie via WhatsApp">
+            <span class="wa-card-icon" aria-hidden="true">🔑</span>
+            <div><div class="wa-card-title">Conciergerie complète</div><div class="wa-card-sub">Ménage · Maintenance · Accueil</div></div>
+            <span class="wa-card-arrow" aria-hidden="true">→</span>
+          </a>
+
+          <a href="https://wa.me/212600000000?text=Bonjour%20DarPrestige%20!%20Je%20souhaite%20discuter%20d%27une%20question%20g%C3%A9n%C3%A9rale." target="_blank" rel="noopener noreferrer" class="wa-card" aria-label="Poser une question générale via WhatsApp">
+            <span class="wa-card-icon" aria-hidden="true">💬</span>
+            <div><div class="wa-card-title">Question générale</div><div class="wa-card-sub">Tarifs · Devis · Renseignements</div></div>
+            <span class="wa-card-arrow" aria-hidden="true">→</span>
+          </a>
+        </div>
+
+        <a href="https://wa.me/212600000000?text=Bonjour%20DarPrestige%20!%20Je%20voudrais%20un%20devis%20gratuit%20pour%20mon%20bien." target="_blank" rel="noopener noreferrer" class="btn-wa-main reveal" aria-label="Écrire sur WhatsApp pour un devis gratuit">
+          <span class="wa-icon" aria-hidden="true">💬</span>
+          Écrire sur WhatsApp — Devis gratuit
+        </a>
+
+        <p class="contact-reassure reveal"><span aria-hidden="true">🔒</span> Consultation 100% gratuite · Aucun engagement · Réponse en &lt; 2h</p>
+      </div>
+    </div>
+  </section>
+
+  </main>
+
+  <!-- ============================================================
+       FOOTER
+  ============================================================ -->
+  <footer role="contentinfo">
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <span class="nav-logo-text">Dar<span>Prestige</span></span>
+          <p>Publicité immobilière professionnelle et conciergerie premium au Maroc. Votre bien mérite la meilleure visibilité.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Services</h4>
+          <ul>
+            <li><a href="#services">Shooting photo &amp; vidéo</a></li>
+            <li><a href="#services">Diffusion multi-plateformes</a></li>
+            <li><a href="#services">Gestion Airbnb</a></li>
+            <li><a href="#services">Conciergerie</a></li>
+            <li><a href="#services">Visites virtuelles 360°</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Villes</h4>
+          <ul>
+            <li><a href="#contact">Casablanca</a></li>
+            <li><a href="#contact">Marrakech</a></li>
+            <li><a href="#contact">Rabat</a></li>
+            <li><a href="#contact">Tanger</a></li>
+            <li><a href="#contact">Agadir</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <ul>
+            <li><a href="https://wa.me/212600000000" target="_blank" rel="noopener noreferrer">💬 WhatsApp 7j/7</a></li>
+            <li><a href="https://wa.me/212600000000?text=Devis%20gratuit" target="_blank" rel="noopener noreferrer">Devis gratuit</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2025 DarPrestige · Tous droits réservés · Maroc</span>
+        <div class="footer-social">
+          <a href="#" class="social-btn" aria-label="Instagram">📸</a>
+          <a href="#" class="social-btn" aria-label="TikTok">🎵</a>
+          <a href="#" class="social-btn" aria-label="Facebook">📘</a>
+          <a href="https://wa.me/212600000000" class="social-btn" aria-label="WhatsApp">💬</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp -->
+  <a href="https://wa.me/212600000000?text=Bonjour%20DarPrestige%20!" class="float-wa" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
+    💬
+  </a>
+
+
+  <!-- ============================================================
+       JAVASCRIPT
+  ============================================================ -->
+  <script>
+    /* ============================================================
+       1. NAVBAR: scroll effect
+    ============================================================ */
+    const navbar = document.getElementById('navbar');
+
+    function updateNavbarState() {
+      navbar.classList.toggle('scrolled', window.scrollY > 60);
+    }
+
+    window.addEventListener('scroll', updateNavbarState, { passive: true });
+    updateNavbarState();
+
+
+    /* ============================================================
+       2. HAMBURGER: mobile menu
+    ============================================================ */
+    const hamburger   = document.getElementById('hamburger');
+    const mobileNav   = document.getElementById('mobileNav');
+    const mobileClose = document.getElementById('mobileClose');
+
+    function openMenu() {
+      hamburger.classList.add('open');
+      mobileNav.classList.add('open');
+      hamburger.setAttribute('aria-expanded', 'true');
+      hamburger.setAttribute('aria-label', 'Fermer le menu');
+      mobileNav.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+      mobileNav.querySelector('a')?.focus();
+    }
+
+    function closeMenu() {
+      hamburger.classList.remove('open');
+      mobileNav.classList.remove('open');
+      hamburger.setAttribute('aria-expanded', 'false');
+      hamburger.setAttribute('aria-label', 'Ouvrir le menu');
+      mobileNav.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+    }
+
+    hamburger.addEventListener('click', () => {
+      mobileNav.classList.contains('open') ? closeMenu() : openMenu();
+    });
+
+    mobileClose.addEventListener('click', closeMenu);
+
+    document.querySelectorAll('.mobile-link').forEach(link => {
+      link.addEventListener('click', closeMenu);
+    });
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && mobileNav.classList.contains('open')) closeMenu();
+    });
+
+
+    /* ============================================================
+       3. SCROLL REVEAL: IntersectionObserver
+    ============================================================ */
+    const revealSelectors = ['.reveal', '.reveal-left', '.reveal-right'];
+    const revealEls = document.querySelectorAll(revealSelectors.join(','));
+
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          revealObserver.unobserve(entry.target); // fire once
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+    revealEls.forEach(el => revealObserver.observe(el));
+
+
+    /* ============================================================
+       4. SERVICE TABS
+    ============================================================ */
+    const tabBtns   = document.querySelectorAll('[role="tab"]');
+    const tabPanels = document.querySelectorAll('[role="tabpanel"]');
+
+    tabBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        tabBtns.forEach(b => {
+          b.classList.remove('active');
+          b.setAttribute('aria-selected', 'false');
+          b.setAttribute('tabindex', '-1');
+        });
+
+        tabPanels.forEach(p => {
+          p.classList.remove('active');
+          p.hidden = true;
+        });
+
+        btn.classList.add('active');
+        btn.setAttribute('aria-selected', 'true');
+        btn.setAttribute('tabindex', '0');
+
+        const target = document.getElementById(btn.getAttribute('aria-controls'));
+        target.classList.add('active');
+        target.hidden = false;
+
+        target.querySelectorAll('.reveal, .reveal-left, .reveal-right').forEach(el => {
+          el.classList.remove('visible');
+          requestAnimationFrame(() => revealObserver.observe(el));
+        });
+      });
+
+      btn.addEventListener('keydown', e => {
+        const btns = [...tabBtns];
+        const idx = btns.indexOf(e.currentTarget);
+        if (e.key === 'ArrowRight') btns[(idx + 1) % btns.length].focus();
+        if (e.key === 'ArrowLeft') btns[(idx - 1 + btns.length) % btns.length].focus();
+      });
+    });
+
+
+    /* ============================================================
+       5. TESTIMONIALS SLIDER
+    ============================================================ */
+    const track    = document.getElementById('sliderTrack');
+    const dotsWrap = document.getElementById('sliderDots');
+    const prevBtn  = document.getElementById('sliderPrev');
+    const nextBtn  = document.getElementById('sliderNext');
+
+    const cards = Array.from(track.querySelectorAll('.temoignage-card'));
+    let current = 0;
+    let autoPlay = null;
+
+    function getVisibleCount() {
+      if (window.innerWidth <= 768) return 1;
+      if (window.innerWidth <= 1024) return 2;
+      return 3;
+    }
+
+    function buildDots() {
+      dotsWrap.innerHTML = '';
+      const total = Math.ceil(cards.length / getVisibleCount());
+      for (let i = 0; i < total; i++) {
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.className = 'dot' + (i === current ? ' active' : '');
+        dot.setAttribute('aria-label', `Page ${i + 1}`);
+        dot.addEventListener('click', () => goTo(i));
+        dotsWrap.appendChild(dot);
+      }
+    }
+
+    function updateSlider() {
+      const vc = getVisibleCount();
+      const cardWidth = cards[0].offsetWidth + 24;
+      track.style.transform = `translateX(-${current * vc * cardWidth}px)`;
+      dotsWrap.querySelectorAll('.dot').forEach((d, i) => {
+        d.classList.toggle('active', i === current);
+      });
+      const total = Math.ceil(cards.length / vc);
+      track.setAttribute('aria-label', `Témoignages, page ${current + 1} sur ${total}`);
+    }
+
+    function goTo(index) {
+      const maxIndex = Math.ceil(cards.length / getVisibleCount()) - 1;
+      if (index > maxIndex) index = 0;
+      if (index < 0) index = maxIndex;
+      current = index;
+      updateSlider();
+    }
+
+    function startAutoPlay() {
+      clearInterval(autoPlay);
+      autoPlay = setInterval(() => goTo(current + 1), 5000);
+    }
+
+    function stopAutoPlay() {
+      clearInterval(autoPlay);
+      autoPlay = null;
+    }
+
+    prevBtn.addEventListener('click', () => { goTo(current - 1); startAutoPlay(); });
+    nextBtn.addEventListener('click', () => { goTo(current + 1); startAutoPlay(); });
+
+    track.addEventListener('mouseenter', stopAutoPlay);
+    track.addEventListener('mouseleave', startAutoPlay);
+
+    let touchStartX = 0;
+    track.addEventListener('touchstart', e => {
+      touchStartX = e.touches[0].clientX;
+    }, { passive: true });
+
+    track.addEventListener('touchend', e => {
+      const diff = touchStartX - e.changedTouches[0].clientX;
+      if (Math.abs(diff) > 50) {
+        goTo(diff > 0 ? current + 1 : current - 1);
+        startAutoPlay();
+      }
+    });
+
+    let resizeTimer = null;
+    window.addEventListener('resize', () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(() => {
+        current = 0;
+        buildDots();
+        updateSlider();
+      }, 150);
+    });
+
+    buildDots();
+    startAutoPlay();
+
+
+    /* ============================================================
+       6. COUNTER ANIMATION (chiffres section)
+    ============================================================ */
+    const chiffreNums = document.querySelectorAll('.chiffre-num');
+
+    const counterObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        const el = entry.target;
+        const text = el.textContent.trim();
+
+        const match = text.match(/^(\+)?(\d+)(%?)$/);
+        if (!match) return;
+
+        const prefix = match[1] || '';
+        const targetNum = parseInt(match[2], 10);
+        const suffix = match[3] || '';
+        const duration = 1800;
+        const startTime = performance.now();
+
+        function tick(now) {
+          const elapsed = now - startTime;
+          const progress = Math.min(elapsed / duration, 1);
+          const eased = progress === 1 ? 1 : 1 - Math.pow(2, -10 * progress);
+          const count = Math.round(eased * targetNum);
+          el.textContent = prefix + count + suffix;
+          if (progress < 1) requestAnimationFrame(tick);
+        }
+
+        requestAnimationFrame(tick);
+        counterObserver.unobserve(el);
+      });
+    }, { threshold: 0.5 });
+
+    chiffreNums.forEach(el => {
+      if (/^\+?\d+%?$/.test(el.textContent.trim().replace(/[,. ]/g, ''))) {
+        counterObserver.observe(el);
+      }
+    });
+
+
+    /* ============================================================
+       7. SMOOTH SCROLL for anchor links
+    ============================================================ */
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        const href = this.getAttribute('href');
+        const target = document.querySelector(href);
+        if (target && href !== '#') {
+          e.preventDefault();
+          const offset = navbar.offsetHeight + 16;
+          const top = target.getBoundingClientRect().top + window.scrollY - offset;
+          window.scrollTo({ top, behavior: 'smooth' });
+        }
+      });
+    });
+
+  </script>
+
+</body>
+</html>
